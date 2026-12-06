@@ -1,7 +1,7 @@
 
 package lms.model;
 
-public class Member {
+public class Member implements Comparable <Member> {
     private String memberId;
     private String name;
     private int borrowedCount;
@@ -71,5 +71,9 @@ public class Member {
                 + "\nname= " + name
                 + "\nborrowedCount= " + borrowedCount
                 + "\nlimit= " + maxBorrowLimit +"\n";
+    }
+    @Override
+    public int compareTo(Member other) {
+        return Integer.compare(other.borrowedCount, this.borrowedCount); // most active first
     }
 }
