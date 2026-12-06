@@ -1,11 +1,11 @@
 
 package lms;
 
+import lms.model.Staff;
 import lms.model.Book;
 import lms.model.DVD;
 import lms.model.Magazine;
 import lms.model.Student;
-import lms.model.Staff;
 import lms.service.Library;
 
 public class Main {
