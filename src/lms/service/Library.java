@@ -5,6 +5,9 @@ import lms.model.LibraryItem;
 import lms.model.Member;
 import java.util.ArrayList;
 import java.util.List;
+import lms.model.Reservable;
+import lms.model.Loanable;
+import java.util.Collections;
 
 public class Library {
     private final List<LibraryItem> items = new ArrayList<>();
@@ -43,4 +46,30 @@ public class Library {
                             + item.calculateLateFee(daysLate));
         }
     }
+
+    public void lend(Loanable thing, Member member){
+        thing.loan(member);
+    }
+
+    public void reserveIfPossible(LibraryItem item, Member member) {
+        if (item instanceof Reservable r) {
+            r.reserve(member);
+        } else {
+            System.out.println(item.getTitle() + " can not be reserved");
+        }
+    }
+    public void printMembersByActivity() {
+
+        List<Member> sortedMembers = new ArrayList<>(members);
+
+        Collections.sort(sortedMembers);
+
+        System.out.println("\n--- Members ranked by activity ---");
+
+        for (Member member : sortedMembers) {
+            System.out.println(member.getName() + " (" + member.getBorrowedCount() + " borrowed)"
+            );
+        }
+    }
+
 }
