@@ -8,3 +8,4 @@ public class Staff extends Member {
         super(memberId, name, STAFF_BORROW_LIMIT);
     }
 }
+
